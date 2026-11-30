@@ -1,0 +1,185 @@
+﻿// ====================================
+// НАСТРАИВАЕМЫЕ ПАРАМЕТРЫ
+// ====================================
+
+// Координаты для свайпа (прокрутки)
+$swipe_start_x = 2200    // X координата начала свайпа
+$swipe_start_y = 1100    // Y координата начала свайпа
+$swipe_end_x = 2250      // X координата конца свайпа
+$swipe_end_y = 1      // Y координата конца свайпа
+$swipe_duration = 1   // Длительность свайпа с
+
+// Поиск цвета
+$search_color = 16770769     // Цвет для поиска
+$search_x = 2444              // X координата начала области поиска
+$search_y = 691
+$start_ads_click_x = 2476
+$start_ads_click_y = 661
+
+$search_x_2 = 1850              // X координата начала области поиска
+$search_y_2 = 1250
+//$search_color_2 = 16228666
+$search_color_2 = 4963327
+// Y координата начала области поиска
+$search_width = 10          // Ширина области поиска
+$search_height = 10        // Высота области поиска
+$color_tolerance = 10        // Допустимое отклонение цвета
+
+// Координаты кликов                              
+$click_ads_reward1_x = 1950              // X первого клика после нахождения цвета
+$click_ads_reward1_y = 980              // Y первого клика
+$click_ads_reward2_x = 2175              // X первого клика после нахождения цвета
+$click_ads_reward2_y = 980              // Y первого клика
+
+$click2_x = 540              // X второго клика
+$click2_y = 1600             // Y второго клика
+// координаты по станции
+$click_station_x = 1965  
+$click_station_y = 730
+ // для мобильных что бы не гас экран     
+$click_hc_x = 2280             
+$click_hc_y = 1075
+// Координаты для серии кликов
+$click_series_x = 2100        // X для серии кликов
+$click_series_y = 585       // Y для серии кликов
+
+// Временные задержки (в миллисекундах)
+$wait_after_click1 = 2    // Задержка после первого клика (1 сек)
+$wait_after_click2 = 10   // Задержка после второго клика (10 сек)
+$wait_after_click3 = 2    // Задержка после третьего клика (2 сек)
+$click_series_interval = 1 // Интервал между кликами в серии (1 сек)
+$click_series_count = 5     // Количество кликов в серии
+
+$click_unlock_x = 2100
+$click_unlock_y = 585
+
+
+//Шаг 1: Ожидание появления рекламы цвета и клик
+$color_found = 0
+WHILE($color_found = 0)
+   GETSCREEN
+   // строчка ниже для отладки
+      PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+   // эта уже смотрит цвет пикселя
+   $_x = PXL ($search_x, $search_y)
+   logwrite("col: ", $_x)
+   logwrite("x: ", $search_x)
+   logwrite("y: " ,$search_y)
+   IF(($_x > $search_color - 1000) & ($_x < $search_color + 1000))
+      $color_found = 1
+      LCLICK($start_ads_click_x, $start_ads_click_y) // Клик по смещению иконки рекламы
+      logwrite("reklama gold")
+   ELSE
+      WAITMS(3000) // Проверяем каждые 3с
+      //LCLICK($click_hc_x, $click_hc_y)  // раскомментировать для мобильной
+   END_IF
+END_CYC
+
+//  Шаг 2: Ждем 1 секунду и делаем клик в другое место
+WAIT($wait_after_click1)
+LCLICK($click_ads_reward1_x, $click_ads_reward1_y) // клик в бок где может быть реклама
+WAITMS(3000)                                       // ждем 3 секунды
+LCLICK($click_ads_reward2_x, $click_ads_reward2_y) // клик в центр где обычно реклама
+logwrite("reklama gold start")
+WAITMS(100)
+LCLICK($start_ads_click_x, $start_ads_click_y)
+WAIT($wait_after_click1)
+LCLICK($click_ads_reward1_x, $click_ads_reward1_y) // клик в бок где может быть реклама
+WAITMS(3000)                                       // ждем 3 секунды
+LCLICK($click_ads_reward2_x, $click_ads_reward2_y) // клик в центр где обычно реклама
+
+// Шаг 3: ждем окончания рекламы (появления кнопки назад - значит игоровой экран вернулся) 
+WAIT($wait_after_click2)
+$color_found = 0
+WHILE($color_found = 0)
+   GETSCREEN
+   //   PXLSEARCH($search_x_2, $search_y_2, $search_width, $search_height, $search_color_2, $color_tolerance, $_x, $_y)
+   $_x = PXL ($search_x_2, $search_y_2)
+   logwrite("reklama gold wait")
+   
+   logwrite("col2: ", $_x)
+   logwrite("x2: ", $search_x_2)
+   logwrite("y2: " ,$search_y_2)
+   
+   IF($_x == $search_color_2)
+      $color_found = 1
+      logwrite("reklama end")
+   ELSE
+      WAITMS(3000) // Проверяем 3с
+   END_IF
+END_CYC
+
+Шаг 3: Ждем 1 секунду и делаем клик в другое место
+WAIT($wait_after_click1)
+LCLICK($click1_x, $click1_y)
+
+////Шаг 4: Ждем 10 секунд возможо анимация завершения этапа
+WAIT($wait_after_click2)
+
+////Шаг 5: Прокрутка экрана вниз (свайп вверх) как правило 5 станция там
+logwrite("swipe down")
+$loop = 0
+while ($loop < 10)
+   LDOWN($swipe_start_x, $swipe_start_y)
+   WAIT($swipe_duration)
+   MOVE($swipe_end_x, $swipe_end_y)
+   LUP($swipe_end_x, $swipe_end_y)
+   WAIT(1) // Небольшая пауза после свайпа
+   inc($loop)
+   logwrite("move after loop: ", $loop)
+END_CYC
+logwrite("swipe down finish")
+wait(2)
+
+// Для некоторых эвентов приходится отматать вверх как с костром или поездом   
+logwrite("swipe up")
+WAIT(3)
+$swipe_start_x_up = 2250    // X координата начала свайпа
+$swipe_start_y_up = 400     // Y координата начала свайпа
+$swipe_end_x_up = 2250      // X координата конца свайпа
+$swipe_end_y_up = 1140      // y координата конца свайпа
+$loop = 0
+while ($loop < 0)
+   LDOWN($swipe_start_x_up, $swipe_start_y_up)
+   WAIT($swipe_duration)
+   MOVE($swipe_end_x_up, $swipe_end_y_up)
+   LUP($swipe_end_x_up, $swipe_end_y_up)
+   WAIT(1) // Небольшая пауза после свайпа
+   inc($loop)
+   logwrite("move after loop: ", $loop)
+END_CYC
+logwrite("swipe up finish")
+
+// Шаг 6: Клик в определенное место по станции
+LCLICK($click_station_x, $click_station_y)
+logwrite("upgrade 5 start")
+// Шаг 7: Ждем 2 секунд на предмет пролага
+WAIT($wait_after_click3)
+
+// Шаг 8: Делаем серию кликов с периодичностью 1 секунда
+$click_counter = 0
+WHILE($click_counter < $click_series_count)
+   LCLICK($click_series_x, $click_series_y)
+   $click_counter = $click_counter + 1
+   IF($click_counter < $click_series_count)
+      WAIT($click_series_interval)
+   END_IF
+END_CYC
+
+logwrite("upgrade 5 finish")
+
+
+logwrite("swipe down after upgrade")
+// Технический свайп для того что бы скрыть иконку прокачки
+$loop = 0
+while ($loop < 2)
+   LDOWN($swipe_start_x, $swipe_start_y)
+   WAIT($swipe_duration)
+   MOVE($swipe_end_x, $swipe_end_y)
+   LUP($swipe_end_x, $swipe_end_y)
+   WAIT(1) // Небольшая пауза после свайпа
+   inc($loop)
+   logwrite("move after loop: ", $loop)
+END_CYC
+logwrite("swipe down finish")
+wait(2)

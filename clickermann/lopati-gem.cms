@@ -1,0 +1,599 @@
+﻿$swipe_down_start_x = 1970    // X координата начала свайпа
+$swipe_down_start_y = 1100    // Y координата начала свайпа
+
+$swipe_down_start_low_y = 1100    // Y координата начала свайпа
+$swipe_down_end_low_y = 800      // Y координата конца свайпа
+
+$swipe_down_end_x = 1970      // X координата конца свайпа
+$swipe_down_end_y = 190      // Y координата конца свайпа
+$swipe_down_duration = 1   // Длительность свайпа с
+
+$swipe_up_start_x = 1980    // X координата начала свайпа
+$swipe_up_start_y = 190    // Y координата начала свайпа
+$swipe_up_end_x = 2200      // X координата конца свайпа
+$swipe_up_end_y = 855      // Y координата конца свайпа
+$swipe_up_duration = 1   // Длительность свайпа с
+
+$y1 = 420
+$y2 = 625
+$y3 = 830
+$y4 = 1045
+$y5 = 625
+$y6 = 450
+$y7 = 660
+$y8 = 860
+
+$x_all_start = 1897 
+$x_far_start = 2255
+$x_all_stop = 2400
+$x_middle_stop = 2090
+ 
+$x1_end = 2160
+$x1_start = $x_all_stop + 1
+
+
+$x2_end = $x1_end
+$x2_start = $x1_start
+
+$x3_end = $x_middle_stop
+$x3_start = $x_far_start
+
+$x4_end = $x_middle_stop
+$x4_start = $x_far_start
+
+$x5_end = $x_middle_stop
+$x5_start = $x_far_start
+
+$x6_end = $x_middle_stop
+$x6_start = $x_far_start
+
+$x7_end = $x_middle_stop
+$x7_start = $x_far_start
+
+$x8_end = $x_middle_stop
+$x8_start = $x_far_start
+//WAIT(1)
+
+$search_x = 2503
+$search_y = 485
+$search_color = 15902275 //14768906
+
+
+$gem_x = 2188
+$gem_y = 1060
+
+$x_chat = 1840
+$y_chat = 1175
+
+$x_chat_gem = 2380
+$y_chat_gem = 300
+
+$x_chat_get_gems = 2180
+$y_chat_get_gems = 1300
+
+$x_chat_close = 2450
+$y_chat_close = 180
+
+
+WAIT(1)
+GETSCREEN
+// строчка ниже для отладки
+//   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+// эта уже смотрит цвет пикселя
+$_x = PXL ($search_x, $search_y)
+logwrite("col: ", $_x)
+logwrite("x: ", $search_x)
+logwrite("y: " ,$search_y)
+IF($_x == $search_color)
+   WAITMS(1000)
+   logwrite("ads gems")
+   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+   WAITMS(1000) // Проверяем каждые 3с
+   LCLICK($gem_x, $gem_y)
+ELSE
+   logwrite("ads not found")
+   WAITMS(1000) // Проверяем каждые 3с
+END_IF
+WAIT(1)
+
+LCLICK($x_chat, $y_chat)
+wait(1)
+LCLICK($x_chat_gem, $y_chat_gem)
+wait(1)
+LCLICK($x_chat_get_gems, $y_chat_get_gems)
+wait(1)
+LCLICK($x_chat_get_gems, $y_chat_get_gems)
+wait(1)
+LCLICK($x_chat_close, $y_chat_close)
+wait(1)
+// для сбора сверху
+
+
+GETSCREEN
+// строчка ниже для отладки
+//   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+// эта уже смотрит цвет пикселя
+$_x = PXL ($search_x, $search_y)
+logwrite("col: ", $_x)
+logwrite("x: ", $search_x)
+logwrite("y: " ,$search_y)
+IF($_x == $search_color)
+   WAITMS(1000)
+   logwrite("ads gems")
+   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+   WAITMS(1000) // Проверяем каждые 3с
+   LCLICK($gem_x, $gem_y)
+ELSE
+   logwrite("ads not found")
+   WAITMS(1000) // Проверяем каждые 3с
+END_IF
+WAIT(1)
+
+//logwrite("low swipe down")
+//$loop = 0
+//while ($loop < 5)
+//   LDOWN($swipe_down_start_x, $swipe_down_start_low_y)
+//   WAIT($swipe_down_duration)
+//   MOVE($swipe_down_end_x, $swipe_down_end_low_y)
+//   LUP($swipe_down_end_x, $swipe_down_end_low_y)
+////   WAIT(1) // Небольшая пауза после свайпа
+//   inc($loop)
+//END_CYC
+
+// для сбора снизу
+$loop = 0
+while ($loop < 1)
+   LDOWN($swipe_up_start_x, $swipe_up_start_y)
+   WAIT($swipe_up_duration)
+   MOVE($swipe_up_end_x, $swipe_up_end_y)
+   LUP($swipe_up_end_x, $swipe_up_end_y)
+//   WAIT(1) // Небольшая пауза после свайпа
+   inc($loop)
+END_CYC
+
+wait(1)
+
+
+GETSCREEN
+// строчка ниже для отладки
+//   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+// эта уже смотрит цвет пикселя
+$_x = PXL ($search_x, $search_y)
+logwrite("col: ", $_x)
+logwrite("x: ", $search_x)
+logwrite("y: " ,$search_y)
+IF($_x == $search_color)
+   WAITMS(1000)
+   logwrite("ads gems")
+   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+   WAITMS(1000) // Проверяем каждые 3с
+   LCLICK($gem_x, $gem_y)
+ELSE
+   logwrite("ads not found")
+   WAITMS(1000) // Проверяем каждые 3с
+END_IF
+WAIT(1)
+
+
+// ------------ 1 ряд
+//$y_current = $y1
+//$x_current = $x_far_start
+//while ($x_current < $x_all_stop)
+//   LCLICK($x_current, $y_current)
+//   inc($x_current, 5)
+//END_CYC
+//WAIT(1)
+
+$y_current = $y1
+$x_current = $x_all_start
+$x_end = $x1_end 
+while ($x_current < $x_end)
+   LCLICK($x_current, $y_current)
+   inc($x_current, 5)
+END_CYC
+WAIT(1)
+$x_current = $x1_start
+while ($x_current < $x_all_stop)
+   LCLICK($x_current, $y_current)
+   inc($x_current, 5)
+END_CYC
+WAIT(1)
+
+
+GETSCREEN
+// строчка ниже для отладки
+//   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+// эта уже смотрит цвет пикселя
+$_x = PXL ($search_x, $search_y)
+logwrite("col: ", $_x)
+logwrite("x: ", $search_x)
+logwrite("y: " ,$search_y)
+IF($_x == $search_color)
+   WAITMS(1000)
+   logwrite("ads gems")
+   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+   WAITMS(1000) // Проверяем каждые 3с
+   LCLICK($gem_x, $gem_y)
+ELSE
+   logwrite("ads not found")
+   WAITMS(1000) // Проверяем каждые 3с
+END_IF
+WAIT(1)
+
+//// ------------ 2 ряд
+//$y_current = $y2
+//$x_current = $x_far_start
+//while ($x_current < $x_all_stop)
+//   LCLICK($x_current, $y_current)
+//   inc($x_current, 5)
+//END_CYC
+//WAIT(1)
+
+$y_current = $y2
+$x_current = $x_all_start
+$x_end = $x2_end 
+while ($x_current < $x_end)
+   LCLICK($x_current, $y_current)
+   inc($x_current, 5)
+END_CYC
+WAIT(1)
+$x_current = $x2_start
+while ($x_current < $x_all_stop)
+   LCLICK($x_current, $y_current)
+   inc($x_current, 5)
+END_CYC
+WAIT(1)
+
+GETSCREEN
+// строчка ниже для отладки
+//   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+// эта уже смотрит цвет пикселя
+$_x = PXL ($search_x, $search_y)
+logwrite("col: ", $_x)
+logwrite("x: ", $search_x)
+logwrite("y: " ,$search_y)
+IF($_x == $search_color)
+   WAITMS(1000)
+   logwrite("ads gems")
+   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+   WAITMS(1000) // Проверяем каждые 3с
+   LCLICK($gem_x, $gem_y)
+ELSE
+   logwrite("ads not found")
+   WAITMS(1000) // Проверяем каждые 3с
+END_IF
+WAIT(1)
+
+
+// ------------ 3 ряд
+$y_current = $y3
+$x_current = $x_all_start
+$x_end = $x3_end 
+while ($x_current < $x_end)
+   LCLICK($x_current, $y_current)
+   inc($x_current, 5)
+END_CYC
+WAIT(1)
+$x_current = $x3_start
+while ($x_current < $x_all_stop)
+   LCLICK($x_current, $y_current)
+   inc($x_current, 5)
+END_CYC
+WAIT(1)
+
+GETSCREEN
+// строчка ниже для отладки
+//   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+// эта уже смотрит цвет пикселя
+$_x = PXL ($search_x, $search_y)
+logwrite("col: ", $_x)
+logwrite("x: ", $search_x)
+logwrite("y: " ,$search_y)
+IF($_x == $search_color)
+   WAITMS(1000)
+   logwrite("ads gems")
+   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+   WAITMS(1000) // Проверяем каждые 3с
+   LCLICK($gem_x, $gem_y)
+ELSE
+   logwrite("ads not found")
+   WAITMS(1000) // Проверяем каждые 3с
+END_IF
+WAIT(1)
+
+// ------------ 4 ряд
+$y_current = $y4
+$x_current = $x_all_start
+$x_end = $x4_end 
+while ($x_current < $x_end)
+   LCLICK($x_current, $y_current)
+   inc($x_current, 5)
+END_CYC
+WAIT(1)
+$x_current = $x4_start
+while ($x_current < $x_all_stop)
+   LCLICK($x_current, $y_current)
+   inc($x_current, 5)
+END_CYC
+WAIT(1)
+
+logwrite("low swipe down")
+$loop = 0
+while ($loop < 3)
+   LDOWN($swipe_down_start_x, $swipe_down_start_low_y)
+   WAIT($swipe_down_duration)
+   MOVE($swipe_down_end_x, $swipe_down_end_low_y)
+   LUP($swipe_down_end_x, $swipe_down_end_low_y)
+//   WAIT(1) // Небольшая пауза после свайпа
+   inc($loop)
+END_CYC
+WAIT(1)
+
+GETSCREEN
+// строчка ниже для отладки
+//   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+// эта уже смотрит цвет пикселя
+$_x = PXL ($search_x, $search_y)
+logwrite("col: ", $_x)
+logwrite("x: ", $search_x)
+logwrite("y: " ,$search_y)
+IF($_x == $search_color)
+   WAITMS(1000)
+   logwrite("ads gems")
+   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+   WAITMS(1000) // Проверяем каждые 3с
+   LCLICK($gem_x, $gem_y)
+ELSE
+   logwrite("ads not found")
+   WAITMS(1000) // Проверяем каждые 3с
+END_IF
+WAIT(1)
+
+// ------------ 5 ряд
+$y_current = $y5
+$x_current = $x_all_start
+$x_end = $x5_end 
+while ($x_current < $x_end)
+   LCLICK($x_current, $y_current)
+   inc($x_current, 5)
+END_CYC
+WAIT(1)
+$x_current = $x5_start
+while ($x_current < $x_all_stop)
+   LCLICK($x_current, $y_current)
+   inc($x_current, 5)
+END_CYC
+WAIT(1)
+
+
+GETSCREEN
+// строчка ниже для отладки
+//   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+// эта уже смотрит цвет пикселя
+$_x = PXL ($search_x, $search_y)
+logwrite("col: ", $_x)
+logwrite("x: ", $search_x)
+logwrite("y: " ,$search_y)
+IF($_x == $search_color)
+   WAITMS(1000)
+   logwrite("ads gems")
+   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+   WAITMS(1000) // Проверяем каждые 3с
+   LCLICK($gem_x, $gem_y)
+ELSE
+   logwrite("ads not found")
+   WAITMS(1000) // Проверяем каждые 3с
+END_IF
+
+
+logwrite("low swipe down")
+$loop = 0
+while ($loop < 5)
+   LDOWN($swipe_down_start_x, $swipe_down_start_low_y)
+   WAIT($swipe_down_duration)
+   MOVE($swipe_down_end_x, $swipe_down_end_low_y)
+   LUP($swipe_down_end_x, $swipe_down_end_low_y)
+//   WAIT(1) // Небольшая пауза после свайпа
+   inc($loop)
+END_CYC
+WAIT(1)
+
+
+GETSCREEN
+// строчка ниже для отладки
+//   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+// эта уже смотрит цвет пикселя
+$_x = PXL ($search_x, $search_y)
+logwrite("col: ", $_x)
+logwrite("x: ", $search_x)
+logwrite("y: " ,$search_y)
+IF($_x == $search_color)
+   WAITMS(1000)
+   logwrite("ads gems")
+   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+   WAITMS(1000) // Проверяем каждые 3с
+   LCLICK($gem_x, $gem_y)
+ELSE
+   logwrite("ads not found")
+   WAITMS(1000) // Проверяем каждые 3с
+END_IF
+WAIT(1)
+
+//GETSCREEN
+//// строчка ниже для отладки
+////   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+//// эта уже смотрит цвет пикселя
+//$_x = PXL ($search_x, $search_y)
+//logwrite("col: ", $_x)
+//logwrite("x: ", $search_x)
+//logwrite("y: " ,$search_y)
+//IF($_x == $search_color)
+//   WAITMS(1000)
+//   logwrite("ads gems")
+//   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+//   WAITMS(1000) // Проверяем каждые 3с
+//   LCLICK($gem_x, $gem_y)
+//ELSE
+//   logwrite("ads not found")
+//   WAITMS(1000) // Проверяем каждые 3с
+//END_IF
+
+
+
+
+//wait(1)
+
+//GETSCREEN
+//// строчка ниже для отладки
+////   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+//// эта уже смотрит цвет пикселя
+//$_x = PXL ($search_x, $search_y)
+//logwrite("col: ", $_x)
+//logwrite("x: ", $search_x)
+//logwrite("y: " ,$search_y)
+//IF($_x == $search_color)
+//   WAITMS(1000)
+//   logwrite("ads gems")
+//   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+//   WAITMS(1000) // Проверяем каждые 3с
+//   LCLICK($gem_x, $gem_y)
+//ELSE
+//   logwrite("ads not found")
+//   WAITMS(1000) // Проверяем каждые 3с
+//END_IF
+
+
+//// ------------ 6 ряд
+//$y_current = $y6
+//$x_current = $x_all_start
+//$x_end = $x6_end 
+//while ($x_current < $x_end)
+//   LCLICK($x_current, $y_current)
+//   inc($x_current, 5)
+//END_CYC
+//WAIT(1)
+//$x_current = $x6_start
+//while ($x_current < $x_all_stop)
+//   LCLICK($x_current, $y_current)
+//   inc($x_current, 5)
+//END_CYC
+//WAIT(1)
+
+//GETSCREEN
+//// строчка ниже для отладки
+////   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+//// эта уже смотрит цвет пикселя
+//$_x = PXL ($search_x, $search_y)
+//logwrite("col: ", $_x)
+//logwrite("x: ", $search_x)
+//logwrite("y: " ,$search_y)
+//IF($_x == $search_color)
+//   WAITMS(1000)
+//   logwrite("ads gems")
+//   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+//   WAITMS(1000) // Проверяем каждые 3с
+//   LCLICK($gem_x, $gem_y)
+//ELSE
+//   logwrite("ads not found")
+//   WAITMS(1000) // Проверяем каждые 3с
+//END_IF
+
+
+//// ------------ 7 ряд
+//$y_current = $y7
+//$x_current = $x_all_start
+//$x_end = $x7_end 
+//while ($x_current < $x_end)
+//   LCLICK($x_current, $y_current)
+//   inc($x_current, 5)
+//END_CYC
+//WAIT(1)
+//$x_current = $x7_start
+//while ($x_current < $x_all_stop)
+//   LCLICK($x_current, $y_current)
+//   inc($x_current, 5)
+//END_CYC
+//WAIT(1)
+
+//GETSCREEN
+//// строчка ниже для отладки
+////   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+//// эта уже смотрит цвет пикселя
+//$_x = PXL ($search_x, $search_y)
+//logwrite("col: ", $_x)
+//logwrite("x: ", $search_x)
+//logwrite("y: " ,$search_y)
+//IF($_x == $search_color)
+//   WAITMS(1000)
+//   logwrite("ads gems")
+//   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+//   WAITMS(1000) // Проверяем каждые 3с
+//   LCLICK($gem_x, $gem_y)
+//ELSE
+//   logwrite("ads not found")
+//   WAITMS(1000) // Проверяем каждые 3с
+//END_IF
+
+
+//// ------------ 8 ряд
+//$y_current = $y8
+//$x_current = $x_all_start
+//$x_end = $x8_end 
+//while ($x_current < $x_end)
+//   LCLICK($x_current, $y_current)
+//   inc($x_current, 5)
+//END_CYC
+//WAIT(1)
+//$x_current = $x8_start
+//while ($x_current < $x_all_stop)
+//   LCLICK($x_current, $y_current)
+//   inc($x_current, 5)
+//END_CYC
+//WAIT(1)
+
+//GETSCREEN
+//// строчка ниже для отладки
+////   PXLSEARCH($search_x, $search_y, $search_width, $search_height, $search_color, $color_tolerance, $_x, $_y)
+//// эта уже смотрит цвет пикселя
+//$_x = PXL ($search_x, $search_y)
+//logwrite("col: ", $_x)
+//logwrite("x: ", $search_x)
+//logwrite("y: " ,$search_y)
+//IF($_x == $search_color)
+//   WAITMS(1000)
+//   logwrite("ads gems")
+//   LCLICK($search_x, $search_y) // Клик по смещению иконки рекламы
+//   WAITMS(1000) // Проверяем каждые 3с
+//   LCLICK($gem_x, $gem_y)
+//ELSE
+//   logwrite("ads not found")
+//   WAITMS(1000) // Проверяем каждые 3с
+//END_IF
+
+
+
+//$loop = 0
+//while ($loop < 1)
+//   LDOWN($swipe_up_start_x, $swipe_up_start_y)
+//   WAIT($swipe_up_duration)
+//   MOVE($swipe_up_end_x, $swipe_up_end_y)
+//   LUP($swipe_up_end_x, $swipe_up_end_y)
+////   WAIT(1) // Небольшая пауза после свайпа
+//   inc($loop)
+//END_CYC
+
+////wait(1)
+
+////$loop = 0
+////while ($loop < 15)
+////   LDOWN($swipe_up_start_x, $swipe_up_start_y)
+////   WAIT($swipe_up_duration)
+////   MOVE($swipe_up_end_x, $swipe_up_end_y)
+////   LUP($swipe_up_end_x, $swipe_up_end_y)
+//////   WAIT(1) // Небольшая пауза после свайпа
+////   inc($loop)
+////END_CYC
+
+//wait(1)
+
+
